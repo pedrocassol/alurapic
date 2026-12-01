@@ -2,6 +2,8 @@ import { Component, OnInit, signal } from '@angular/core';
 import { Photo } from '../photo';
 import { ActivatedRoute } from '@angular/router';
 import { Photos } from './photos/photos';
+import { Subject } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 
 @Component({
   imports: [Photos],
@@ -12,11 +14,15 @@ import { Photos } from './photos/photos';
 export class PhotoList implements OnInit {
   photos = signal<Photo[]>([]);
   filter: string = '';
+  debounce: Subject<string> = new Subject<string>();
 
   constructor(private activatedRoute: ActivatedRoute) {}
 
   ngOnInit(): void {
     this.photos.set(this.activatedRoute.snapshot.data['photos']);
+    this.debounce
+      .pipe(debounceTime(300))
+      .subscribe(filter => this.filter = filter);
   }
 
   get filteredPhotos(): Photo[] {
