@@ -1,7 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Photo } from '../photo';
-import { PhotoService } from '../photo.service';
-import { PhotoComponent } from '../photo.component';
 import { ActivatedRoute } from '@angular/router';
 import { Photos } from './photos/photos';
 
@@ -13,18 +11,17 @@ import { Photos } from './photos/photos';
 })
 export class PhotoList implements OnInit {
   photos = signal<Photo[]>([]);
+  filter: string = '';
 
-  constructor(
-    private photoService: PhotoService,
-    private activatedRoute: ActivatedRoute,
-  ) {}
+  constructor(private activatedRoute: ActivatedRoute) {}
 
   ngOnInit(): void {
-    const userName = this.activatedRoute.snapshot.params['userName'];
+    this.photos.set(this.activatedRoute.snapshot.data['photos']);
+  }
 
-    this.photoService.listFromUser(userName).subscribe({
-      next: (photos) => this.photos.set(photos),
-      error: (err) => console.log(err),
-    });
+  get filteredPhotos(): Photo[] {
+    return this.photos().filter((photo) =>
+      photo.description.toLowerCase().includes(this.filter.toLowerCase()),
+    );
   }
 }

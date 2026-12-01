@@ -1,14 +1,18 @@
-<ol class="list-unstyled">
-  @for (cols of rows; track $index) {
-    <li class="row">
-      @for (photo of cols; track photo.id) {
-        <div class="col-4">
-          <ap-photo
-            [url]="photo.url"
-            [description]="photo.description">
-          </ap-photo>
-        </div>
-      }
-    </li>
-  }
-</ol>
+@if (rows.length === 0) {
+  <p class="text-center">Sorry, no photos!</p>
+} @else {
+  <ol class="list-unstyled">
+    @for (cols of rows; track $index) {
+      <li class="row">
+        @for (photo of cols; track photo.id) {
+          <div class="col-4">
+            <ap-photo
+              [url]="photo.url"
+              [description]="photo.description">
+            </ap-photo>
+          </div>
+        }
+      </li>
+    }
+  </ol>
+}
