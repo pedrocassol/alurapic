@@ -1,0 +1,6 @@
+@for (photo of photos(); track photo.url) {
+  <ap-photo
+    [url]="photo.url"
+    [description]="photo.description">
+  </ap-photo>
+}

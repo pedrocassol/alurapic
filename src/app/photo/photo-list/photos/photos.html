@@ -1,5 +1,5 @@
 <ol class="list-unstyled row">
-  @for (photo of photos(); track photo.id) {
+  @for (photo of photos; track photo.id) {
     <li class="col-4">
       <ap-photo
         [url]="photo.url"
