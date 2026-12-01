@@ -4,7 +4,7 @@ import { Photo } from '../../photo';
 
 @Component({
   imports: [PhotoComponent],
-  selector: 'app-photos',
+  selector: 'ap-photos',
   styleUrl: './photos.css',
   templateUrl: './photos.html',
 })
