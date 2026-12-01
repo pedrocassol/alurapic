@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { Photo } from '../photo';
 import { ActivatedRoute } from '@angular/router';
 import { Photos } from './photos/photos';
@@ -11,7 +11,7 @@ import { debounceTime } from 'rxjs/operators';
   styleUrl: './photo-list.css',
   templateUrl: './photo-list.html',
 })
-export class PhotoList implements OnInit {
+export class PhotoList implements OnInit, OnDestroy {
   photos = signal<Photo[]>([]);
   filter: string = '';
   debounce: Subject<string> = new Subject<string>();
@@ -20,9 +20,11 @@ export class PhotoList implements OnInit {
 
   ngOnInit(): void {
     this.photos.set(this.activatedRoute.snapshot.data['photos']);
-    this.debounce
-      .pipe(debounceTime(300))
-      .subscribe(filter => this.filter = filter);
+    this.debounce.pipe(debounceTime(300)).subscribe((filter) => (this.filter = filter));
+  }
+
+  ngOnDestroy(): void {
+    this.debounce.unsubscribe();
   }
 
   get filteredPhotos(): Photo[] {
