@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { PhotoComponent } from '../../photo.component';
 import { Photo } from '../../photo';
 
@@ -8,6 +8,23 @@ import { Photo } from '../../photo';
   styleUrl: './photos.css',
   templateUrl: './photos.html',
 })
-export class Photos {
+export class Photos implements OnChanges {
   @Input() photos: Photo[] = [];
+  rows: Photo[][] = [];
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['photos']) {
+      this.rows = this.groupColumns(this.photos);
+    }
+  }
+
+  groupColumns(photos: Photo[]): Photo[][] {
+    const newRows: Photo[][] = [];
+
+    for (let index = 0; index < photos.length; index += 3) {
+      newRows.push(photos.slice(index, index + 3));
+    }
+
+    return newRows;
+  }
 }
