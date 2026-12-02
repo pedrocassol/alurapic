@@ -2,9 +2,10 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { PhotoComponent } from '../../photo.component';
 import { Photo } from '../../photo';
 import { CardComponent } from '../../../shared/components/card/card';
+import { DarkOnHover } from '../../../shared/directives/darken-on-hover/darken-on-hover';
 
 @Component({
-  imports: [PhotoComponent, CardComponent],
+  imports: [PhotoComponent, CardComponent, DarkOnHover],
   selector: 'ap-photos',
   styleUrl: './photos.css',
   templateUrl: './photos.html',
