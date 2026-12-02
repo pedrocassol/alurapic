@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { VMessage } from '../../shared/components/vmessage/vmessage';
 import { Auth } from '../../core/auth/auth';
 import { PlatformDetectorService } from '../../core/platform/platform-detector.service';
+import { Router } from '@angular/router';
 
 @Component({
   templateUrl: './signin.html',
@@ -15,7 +16,8 @@ export class Signin implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private authService: Auth,
-    private platformDetectorService: PlatformDetectorService
+    private platformDetectorService: PlatformDetectorService,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -30,13 +32,15 @@ export class Signin implements OnInit {
     const password = this.loginForm.controls['password'].value;
 
     this.authService.authenticate(userName, password).subscribe({
-      next: () => console.log('Successfully logged in.'),
+      next: () => {
+        this.router.navigate(['/user', userName]);
+      },
       error: (error) => {
         console.log(error);
         this.loginForm.reset();
         this.platformDetectorService.isPlatformBrowser() &&
           this.userNameInput.nativeElement.focus();
-        alert('FInvalid user name or password.');
+        alert('Invalid user name or password.');
       },
     });
   }
