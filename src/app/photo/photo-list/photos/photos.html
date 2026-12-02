@@ -3,7 +3,7 @@
 } @else {
   <ol class="list-unstyled">
     @for (cols of rows; track $index) {
-      <li class="row">
+      <li class="row no-gutters">
         @for (photo of cols; track photo.id) {
           <div class="col-4">
             <ap-photo
