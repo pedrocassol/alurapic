@@ -4,9 +4,8 @@
 
   <div class="form-group">
     <input formControlName="userName" class="form-control" placeholder="user name" autofocus>
-
     @if (loginForm.get('userName')?.errors?.['required']) {
-    <small class="text-danger d-block mt-2">User name is required!</small>
+      <ap-vmessage text="User name is required!"></ap-vmessage>
     }
   </div>
 
@@ -14,8 +13,7 @@
     <input formControlName="password" type="password" class="form-control" placeholder="password">
 
     @if (loginForm.get('password')?.errors?.['required']) {
-      <small class="text-danger d-block mt-2">Password is required!</small>
-    }
+      <ap-vmessage text="Password is required!"></ap-vmessage>    }
   </div>
 
   <button [disabled]="loginForm.invalid" type="submit" class="btn btn-primary btn-block">login</button>
