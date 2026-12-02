@@ -44,6 +44,4 @@ export class PhotoList implements OnInit {
         if (!photos.length) this.hasMore = false;
       });
   }
-
-  protected readonly event = event;
 }
