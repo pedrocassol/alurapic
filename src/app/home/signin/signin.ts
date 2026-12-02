@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { VMessage } from '../../shared/components/vmessage/vmessage';
 import { Auth } from '../../core/auth';
@@ -9,10 +9,11 @@ import { Auth } from '../../core/auth';
 })
 export class Signin implements OnInit {
   loginForm!: FormGroup;
+  @ViewChild('userNameInput') userNameInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     private formBuilder: FormBuilder,
-    private authService: Auth
+    private authService: Auth,
   ) {}
 
   ngOnInit(): void {
@@ -22,7 +23,7 @@ export class Signin implements OnInit {
     });
   }
 
-  login(){
+  login() {
     const userName = this.loginForm.controls['userName'].value;
     const password = this.loginForm.controls['password'].value;
 
@@ -31,6 +32,7 @@ export class Signin implements OnInit {
       error: (error) => {
         console.log(error);
         this.loginForm.reset();
+        this.userNameInput.nativeElement.focus();
         alert('FInvalid user name or password.');
       },
     });
