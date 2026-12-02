@@ -39,8 +39,11 @@ export class PhotoList implements OnInit {
     this.photoService
       .listFromUserPaginated(this.userName, ++this.currentPage)
       .subscribe((photos) => {
+        this.filter = '';
         this.photos.update((currentPhotos) => [...currentPhotos, ...photos]);
         if (!photos.length) this.hasMore = false;
       });
   }
+
+  protected readonly event = event;
 }
