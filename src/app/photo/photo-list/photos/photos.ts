@@ -1,9 +1,10 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { PhotoComponent } from '../../photo.component';
 import { Photo } from '../../photo';
+import { CardComponent } from '../../../shared/components/card/card';
 
 @Component({
-  imports: [PhotoComponent],
+  imports: [PhotoComponent, CardComponent],
   selector: 'ap-photos',
   styleUrl: './photos.css',
   templateUrl: './photos.html',
