@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { VMessage } from '../../shared/components/vmessage/vmessage';
 import { lowerCase } from '../../shared/validators/lower-case';
+import { NewUser } from './new-user';
+import { SignUpService } from './signup.service';
+import { UserNotTakenValidatorService } from './user-not-taken-validator.service';
 
 @Component({
   templateUrl: './signup.html',
@@ -11,7 +14,12 @@ import { lowerCase } from '../../shared/validators/lower-case';
 export class Signup implements OnInit {
   registerForm!: FormGroup;
 
-  constructor(private formBuilder: FormBuilder) {}
+  constructor(
+    private formBuilder: FormBuilder,
+    private signUpService: SignUpService,
+    private userNotTakenValidatorService: UserNotTakenValidatorService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     this.registerForm = this.formBuilder.group({
@@ -21,15 +29,20 @@ export class Signup implements OnInit {
 
       userName: [
         '',
-        [
-          Validators.required,
-          lowerCase,
-          Validators.minLength(2),
-          Validators.maxLength(30),
-        ],
+        [Validators.required, lowerCase, Validators.minLength(2), Validators.maxLength(30)],
+        this.userNotTakenValidatorService.checkUserNameTaken(),
       ],
 
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(14)]],
+    });
+  }
+
+  signUp() {
+    const newUser = this.registerForm.getRawValue() as NewUser;
+
+    this.signUpService.signup(newUser).subscribe({
+      next: () => this.router.navigate(['']),
+      error: (err) => console.log(err),
     });
   }
 }
