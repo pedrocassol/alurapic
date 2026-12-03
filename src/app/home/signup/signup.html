@@ -13,6 +13,10 @@
     @if (registerForm.get('email')?.errors?.['email']) {
       <ap-vmessage text="Invalid email!"></ap-vmessage>
     }
+
+    @if (registerForm.get('email')?.valid && registerForm.get('email')?.dirty) {
+      <ap-vmessage text="Valid email!" color="success"></ap-vmessage>
+    }
   </div>
 
   <div class="form-group">
@@ -29,6 +33,11 @@
     @if (registerForm.get('fullName')?.errors?.['maxlength']) {
       <ap-vmessage text="Full name must have at most 40 characters!"></ap-vmessage>
     }
+
+    @if (registerForm.get('fullName')?.valid && registerForm.get('fullName')?.dirty) {
+      <ap-vmessage text="Valid full name!" color="success"></ap-vmessage>
+    }
+
   </div>
 
   <div class="form-group">
@@ -49,6 +58,10 @@
     @if (registerForm.get('userName')?.errors?.['maxlength']) {
       <ap-vmessage text="User name must have at most 30 characters!"></ap-vmessage>
     }
+
+    @if (registerForm.get('userName')?.valid && registerForm.get('userName')?.dirty) {
+      <ap-vmessage text="User available!" color="success"></ap-vmessage>
+    }
   </div>
 
   <div class="form-group">
@@ -64,6 +77,9 @@
 
     @if (registerForm.get('password')?.errors?.['maxlength']) {
       <ap-vmessage text="Password must have at most 14 characters!"></ap-vmessage>
+    }
+    @if (registerForm.get('password')?.valid && registerForm.get('password')?.dirty) {
+      <ap-vmessage text="Valid password!" color="success"></ap-vmessage>
     }
   </div>
 
