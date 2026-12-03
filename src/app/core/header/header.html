@@ -1,9 +1,17 @@
 <header class="fixed-top">
   <nav class="navbar navbar-light bg-white">
     <a class="navbar-brand">ALURAPIC</a>
-    <div>
+
+    @if (user$ | async; as user) {
+      <div>
         <i class="fa fa-user-circle"></i>
-        <a>user</a>
-    </div>
+        <a class="ml-2">{{ user.name }}</a>
+      </div>
+    } @else {
+      <span class="navbar-text">
+        Please, login!
+      </span>
+    }
+
   </nav>
 </header>
