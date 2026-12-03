@@ -6,8 +6,8 @@ import { jwtDecode } from 'jwt-decode';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
-
   private userSubject = new BehaviorSubject<User | null>(null);
+  private userName: string | undefined;
 
   constructor(private tokenService: TokenService) {
     this.tokenService.hasToken() && this.decodeAndNotify();
@@ -26,6 +26,7 @@ export class UserService {
     const token = this.tokenService.getToken();
     if (token) {
       const user = jwtDecode<User>(token) as User;
+      this.userName = user.name;
       this.userSubject.next(user);
     }
   }
@@ -35,4 +36,11 @@ export class UserService {
     this.userSubject.next(null);
   }
 
+  isLogged() {
+    return this.tokenService.hasToken();
+  }
+
+  getUserName() {
+    return this.userName;
+  }
 }
