@@ -4,7 +4,7 @@
 <form [formGroup]="registerForm" class="form mt-4" (submit)="signUp()">
 
   <div class="form-group">
-    <input formControlName="email" class="form-control" placeholder="email" autofocus>
+    <input #emailInput formControlName="email" class="form-control" placeholder="email" autofocus>
 
     @if (registerForm.get('email')?.errors?.['required']) {
       <ap-vmessage text="Email is required!"></ap-vmessage>

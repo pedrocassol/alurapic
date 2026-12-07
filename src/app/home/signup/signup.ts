@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { VMessage } from '../../shared/components/vmessage/vmessage';
@@ -6,19 +6,22 @@ import { lowerCase } from '../../shared/validators/lower-case';
 import { NewUser } from './new-user';
 import { SignUpService } from './signup.service';
 import { UserNotTakenValidatorService } from './user-not-taken-validator.service';
+import { PlatformDetectorService } from '../../core/platform/platform-detector.service';
 
 @Component({
   templateUrl: './signup.html',
   imports: [ReactiveFormsModule, RouterLink, VMessage],
 })
-export class Signup implements OnInit {
+export class Signup implements OnInit, AfterViewInit {
   registerForm!: FormGroup;
+  @ViewChild('emailInput') emailInput!: ElementRef<HTMLInputElement>;
 
   constructor(
     private formBuilder: FormBuilder,
     private signUpService: SignUpService,
     private userNotTakenValidatorService: UserNotTakenValidatorService,
     private router: Router,
+    private platformDetectorService: PlatformDetectorService,
   ) {}
 
   ngOnInit(): void {
@@ -35,6 +38,10 @@ export class Signup implements OnInit {
 
       password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(14)]],
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.platformDetectorService.isPlatformBrowser() && this.emailInput.nativeElement.focus();
   }
 
   signUp() {

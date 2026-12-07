@@ -1,15 +1,15 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { VMessage } from '../../shared/components/vmessage/vmessage';
 import { Auth } from '../../core/auth/auth';
 import { PlatformDetectorService } from '../../core/platform/platform-detector.service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   templateUrl: './signin.html',
-  imports: [ReactiveFormsModule, VMessage],
+  imports: [ReactiveFormsModule, VMessage, RouterLink],
 })
-export class Signin implements OnInit {
+export class Signin implements OnInit, AfterViewInit {
   loginForm!: FormGroup;
   @ViewChild('userNameInput') userNameInput!: ElementRef<HTMLInputElement>;
 
@@ -25,6 +25,10 @@ export class Signin implements OnInit {
       userName: ['', Validators.required],
       password: ['', Validators.required],
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.platformDetectorService.isPlatformBrowser() && this.userNameInput.nativeElement.focus();
   }
 
   login() {

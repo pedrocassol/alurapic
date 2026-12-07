@@ -6,10 +6,18 @@ import { PhotoListResolver } from './photo/photo-list/photo-list.resolver';
 import { Signin } from './home/signin/signin';
 import { AuthGuard } from './core/auth/auth.guard';
 import { Signup } from './home/signup/signup';
+import { HomeComponent } from './home/home';
 
 export const routes: Routes = [
-  { path: '', component: Signin, canActivate: [AuthGuard] },
-  { path: 'signup', component: Signup },
+  {
+    path: '',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    children: [
+      { path: '', component: Signin },
+      { path: 'signup', component: Signup },
+    ],
+  },
   { path: 'user/:userName', component: PhotoList, resolve: { photos: PhotoListResolver } },
   { path: 'p/add', component: PhotoForm },
   { path: '**', component: NotFound },
