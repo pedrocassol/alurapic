@@ -45,11 +45,13 @@ export class Signup implements OnInit, AfterViewInit {
   }
 
   signUp() {
-    const newUser = this.registerForm.getRawValue() as NewUser;
+    if (this.registerForm.valid && !this.registerForm.pending) {
+      const newUser = this.registerForm.getRawValue() as NewUser;
 
-    this.signUpService.signup(newUser).subscribe({
-      next: () => this.router.navigate(['']),
-      error: (err) => console.log(err),
-    });
+      this.signUpService.signup(newUser).subscribe({
+        next: () => this.router.navigate(['']),
+        error: (err) => console.log(err),
+      });
+    }
   }
 }
