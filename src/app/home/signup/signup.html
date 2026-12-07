@@ -1,4 +1,3 @@
-
 <h4 class="text-center">Register to embrace a new world!</h4>
 
 <form #form="ngForm" [formGroup]="registerForm" class="form mt-4" (submit)="signUp()">
@@ -6,11 +5,11 @@
   <div class="form-group">
     <input #emailInput formControlName="email" class="form-control" placeholder="email" autofocus>
 
-    @if (registerForm.get('email')?.errors?.['required'] && form.submitted) {
+    @if (registerForm.get('email')?.errors?.['required'] && (form.submitted || registerForm.get('email')?.touched)) {
       <ap-vmessage text="Email is required!"></ap-vmessage>
     }
 
-    @if (registerForm.get('email')?.errors?.['email'] && form.submitted) {
+    @if (registerForm.get('email')?.errors?.['email'] && (form.submitted || registerForm.get('email')?.touched)) {
       <ap-vmessage text="Invalid email!"></ap-vmessage>
     }
 
@@ -22,40 +21,39 @@
   <div class="form-group">
     <input formControlName="fullName" class="form-control" placeholder="full name">
 
-    @if (registerForm.get('fullName')?.errors?.['required'] && form.submitted) {
+    @if (registerForm.get('fullName')?.errors?.['required'] && (form.submitted || registerForm.get('fullName')?.touched)) {
       <ap-vmessage text="Full name is required!"></ap-vmessage>
     }
 
-    @if (registerForm.get('fullName')?.errors?.['minlength'] && form.submitted) {
+    @if (registerForm.get('fullName')?.errors?.['minlength'] && (form.submitted || registerForm.get('fullName')?.touched)) {
       <ap-vmessage text="Full name must have at least 2 characters!"></ap-vmessage>
     }
 
-    @if (registerForm.get('fullName')?.errors?.['maxlength'] && form.submitted) {
+    @if (registerForm.get('fullName')?.errors?.['maxlength'] && (form.submitted || registerForm.get('fullName')?.touched)) {
       <ap-vmessage text="Full name must have at most 40 characters!"></ap-vmessage>
     }
 
     @if (registerForm.get('fullName')?.valid && registerForm.get('fullName')?.dirty) {
       <ap-vmessage text="Valid full name!" color="success"></ap-vmessage>
     }
-
   </div>
 
   <div class="form-group">
     <input formControlName="userName" class="form-control" placeholder="user name">
 
-    @if (registerForm.get('userName')?.errors?.['required'] && form.submitted) {
+    @if (registerForm.get('userName')?.errors?.['required'] && (form.submitted || registerForm.get('userName')?.touched)) {
       <ap-vmessage text="User name is required!"></ap-vmessage>
     }
 
-    @if (registerForm.get('userName')?.errors?.['lowerCase'] && form.submitted) {
+    @if (registerForm.get('userName')?.errors?.['lowerCase'] && (form.submitted || registerForm.get('userName')?.touched)) {
       <ap-vmessage text="User name must contain only lowercase letters, numbers, _ or -!"></ap-vmessage>
     }
 
-    @if (registerForm.get('userName')?.errors?.['minlength'] && form.submitted) {
+    @if (registerForm.get('userName')?.errors?.['minlength'] && (form.submitted || registerForm.get('userName')?.touched)) {
       <ap-vmessage text="User name must have at least 2 characters!"></ap-vmessage>
     }
 
-    @if (registerForm.get('userName')?.errors?.['maxlength'] && form.submitted) {
+    @if (registerForm.get('userName')?.errors?.['maxlength'] && (form.submitted || registerForm.get('userName')?.touched)) {
       <ap-vmessage text="User name must have at most 30 characters!"></ap-vmessage>
     }
 
@@ -67,17 +65,18 @@
   <div class="form-group">
     <input formControlName="password" type="password" class="form-control" placeholder="password">
 
-    @if (registerForm.get('password')?.errors?.['required'] && form.submitted) {
+    @if (registerForm.get('password')?.errors?.['required'] && (form.submitted || registerForm.get('password')?.touched)) {
       <ap-vmessage text="Password is required!"></ap-vmessage>
     }
 
-    @if (registerForm.get('password')?.errors?.['minlength'] && form.submitted) {
+    @if (registerForm.get('password')?.errors?.['minlength'] && (form.submitted || registerForm.get('password')?.touched)) {
       <ap-vmessage text="Password must have at least 8 characters!"></ap-vmessage>
     }
 
-    @if (registerForm.get('password')?.errors?.['maxlength'] && form.submitted) {
+    @if (registerForm.get('password')?.errors?.['maxlength'] && (form.submitted || registerForm.get('password')?.touched)) {
       <ap-vmessage text="Password must have at most 14 characters!"></ap-vmessage>
     }
+
     @if (registerForm.get('password')?.valid && registerForm.get('password')?.dirty) {
       <ap-vmessage text="Valid password!" color="success"></ap-vmessage>
     }
