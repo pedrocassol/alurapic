@@ -3,9 +3,11 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { VMessage } from '../../shared/components/vmessage/vmessage';
 import { PhotoService } from '../photo.service';
 import { Router } from '@angular/router';
+import { PhotoComponent } from '../photo.component';
+import { ImmediateClick } from '../../shared/directives/immediate-click/immediate.click';
 
 @Component({
-  imports: [ReactiveFormsModule, VMessage],
+  imports: [ReactiveFormsModule, VMessage, PhotoComponent, ImmediateClick],
   selector: 'app-photo-form',
   styleUrl: './photo-form.css',
   templateUrl: './photo-form.html',
@@ -13,11 +15,12 @@ import { Router } from '@angular/router';
 export class PhotoForm implements OnInit {
   photoForm!: FormGroup;
   file!: File;
+  preview!: string;
 
   constructor(
     private formBuilder: FormBuilder,
     private photoService: PhotoService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -34,5 +37,12 @@ export class PhotoForm implements OnInit {
     this.photoService
       .upload(description, allowComments, this.file)
       .subscribe(() => this.router.navigate(['']));
+  }
+
+  handleFile(file: File) {
+    this.file = file;
+    const reader = new FileReader();
+    reader.onloadend = (event: any) => (this.preview = event.target.result);
+    reader.readAsDataURL(file);
   }
 }
