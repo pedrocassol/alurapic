@@ -13,7 +13,11 @@
           <p class="text-left break-word">{{ photo.description }}</p>
           <hr>
         </small>
-        <ap-photo-comments [photoId]="photo.id"></ap-photo-comments>
+        @if (photo.allowComments) {
+          <ap-photo-comments [photoId]="photo.id"></ap-photo-comments>
+        } @else {
+            <p>User has disabled comments for this photo</p>
+        }
       </div>
     </div>
   </div>
