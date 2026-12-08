@@ -6,10 +6,11 @@ import { PhotoComponent } from '../photo.component';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { PhotoComments } from './photo-comments/photo-comments';
+import { PhotoOwnerOnlyDirective } from './photo-owner-only/photo-owner-only.directive';
 
 @Component({
   templateUrl: './photo-details.html',
-  imports: [PhotoComponent, AsyncPipe, PhotoComments],
+  imports: [PhotoComponent, AsyncPipe, PhotoComments, PhotoOwnerOnlyDirective],
   styleUrls: ['./photo-details.css'],
 })
 export class PhotoDetails implements OnInit {
