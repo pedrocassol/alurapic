@@ -5,6 +5,7 @@ import { Photo } from '../photo';
 import { PhotoComponent } from '../photo.component';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { PhotoComment } from '../photo-comment';
 
 @Component({
   templateUrl: './photo-details.html',
@@ -13,6 +14,7 @@ import { AsyncPipe } from '@angular/common';
 })
 export class PhotoDetails implements OnInit {
   photo$!: Observable<Photo>;
+  comments$!: Observable<PhotoComment[]>;
 
   constructor(
     private route: ActivatedRoute,
@@ -20,10 +22,11 @@ export class PhotoDetails implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('photoId');
+    const photoId = this.route.snapshot.paramMap.get('photoId');
 
-    if (id) {
-      this.photo$ = this.photoService.findById(id);
+    if (photoId) {
+      this.photo$ = this.photoService.findById(photoId);
+      this.comments$ = this.photoService.getComments(photoId);
     }
   }
 }
