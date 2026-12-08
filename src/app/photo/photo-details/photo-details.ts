@@ -1,14 +1,29 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PhotoService } from '../photo.service';
+import { Photo } from '../photo';
+import { PhotoComponent } from '../photo.component';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
-  templateUrl: 'photo-details.html',
+  templateUrl: './photo-details.html',
+  imports: [PhotoComponent, AsyncPipe],
+  styleUrls: ['./photo-details.css']
 })
 export class PhotoDetails implements OnInit {
+  photo$!: Observable<Photo>;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private photoService: PhotoService,
+  ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('photoId');
+
+    if (id) {
+      this.photo$ = this.photoService.findById(id);
+    }
   }
 }
