@@ -9,8 +9,7 @@ import { PhotoComments } from './photo-comments/photo-comments';
 
 @Component({
   templateUrl: './photo-details.html',
-  imports: [PhotoComponent, AsyncPipe, PhotoComments],
-  styleUrls: ['./photo-details.css'],
+  imports: [PhotoComponent, AsyncPipe, PhotoComments]
 })
 export class PhotoDetails implements OnInit {
   photo$!: Observable<Photo>;
