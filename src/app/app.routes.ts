@@ -8,6 +8,7 @@ import { LoginGuard } from './core/auth/login.guard';
 import { Signup } from './home/signup/signup';
 import { HomeComponent } from './home/home';
 import { AuthGuard } from './core/auth/auth.guard';
+import { PhotoDetails } from './photo/photo-details/photo-details';
 
 export const routes: Routes = [
   {
@@ -20,6 +21,7 @@ export const routes: Routes = [
     ],
   },
   { path: 'user/:userName', component: PhotoList, resolve: { photos: PhotoListResolver } },
-  { path: 'p/add', component: PhotoForm , canActivate: [AuthGuard] },
+  { path: 'p/add', component: PhotoForm, canActivate: [AuthGuard] },
+  { path: 'p/:photoId', component: PhotoDetails },
   { path: '**', component: NotFound },
 ];
