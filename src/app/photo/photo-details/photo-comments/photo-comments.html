@@ -1,6 +1,6 @@
 @if (comments$ | async; as comments) {
   <div>
-    <ul class="list-unstyled">
+    <ul class="list-unstyled comment-list">
       @for (comment of comments; track $index) {
         <li>
           <a

@@ -12,6 +12,7 @@ import { tap } from 'rxjs/operators';
   selector: 'ap-photo-comments',
   templateUrl: './photo-comments.html',
   imports: [RouterLink, AsyncPipe, DatePipe, ReactiveFormsModule, VMessage],
+  styleUrls: ['./photo-comments.css'],
 })
 export class PhotoComments implements OnInit {
   @Input() photoId!: number;
