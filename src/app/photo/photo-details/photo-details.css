@@ -1,0 +1,19 @@
+.photo-details-container {
+  width: calc(100% - 32px);
+  max-width: 1120px;
+  margin: 32px auto;
+}
+
+.photo-details-container .row {
+  align-items: flex-start;
+}
+
+.photo-details-container ap-photo {
+  display: block;
+}
+
+@media (max-width: 991px) {
+  .photo-details-container {
+    max-width: 700px;
+  }
+}

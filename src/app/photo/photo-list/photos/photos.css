@@ -1,0 +1,22 @@
+.photos-container {
+  max-width: 1120px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.photo-column {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.photo-link {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+}
+
+.photo-column ap-card {
+  display: block;
+  width: 100%;
+}

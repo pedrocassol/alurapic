@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PhotoService } from '../photo.service';
 import { Photo } from '../photo';
 import { PhotoComponent } from '../photo.component';
@@ -9,21 +9,29 @@ import { PhotoComments } from './photo-comments/photo-comments';
 
 @Component({
   templateUrl: './photo-details.html',
-  imports: [PhotoComponent, AsyncPipe, PhotoComments]
+  imports: [PhotoComponent, AsyncPipe, PhotoComments],
+  styleUrls: ['./photo-details.css'],
 })
 export class PhotoDetails implements OnInit {
   photo$!: Observable<Photo>;
+  photoId!: number;
 
   constructor(
     private route: ActivatedRoute,
     private photoService: PhotoService,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
     const photoId = this.route.snapshot.paramMap.get('photoId');
 
     if (photoId) {
-      this.photo$ = this.photoService.findById(photoId);
+      this.photoId = Number(photoId);
+      this.photo$ = this.photoService.findById(this.photoId);
     }
+  }
+
+  remove(): void {
+    this.photoService.removePhoto(this.photoId).subscribe(() => this.router.navigate(['']));
   }
 }
