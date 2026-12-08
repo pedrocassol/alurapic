@@ -1,0 +1,5 @@
+@for (alert of alerts; track $index) {
+  <div [class]="getAlertClass(alert)">
+    {{ alert.message }}
+  </div>
+}

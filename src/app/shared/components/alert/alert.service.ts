@@ -6,7 +6,7 @@ import { Subject } from 'rxjs';
   providedIn: 'root',
 })
 export class AlertService {
-  alertSubject!: Subject<Alert>;
+  alertSubject: Subject<Alert> = new Subject<Alert>();
 
   success(message: string) {
     this.alert(AlertType.SUCESS, message);
@@ -28,7 +28,7 @@ export class AlertService {
     this.alertSubject.next(new Alert(alertType, message));
   }
 
-  getAler() {
+  getAlert() {
     return this.alertSubject.asObservable();
   }
 }
