@@ -29,4 +29,18 @@ export class PhotoComments implements OnInit {
       comment: ['', Validators.maxLength(300)],
     });
   }
+
+  save(): void {
+    if (this.commentForm.invalid) {
+      return;
+    }
+
+    const comment = this.commentForm.get('comment')?.value as string;
+
+    this.photoService.addComment(this.photoId, comment).subscribe(() => {
+      this.commentForm.reset();
+      this.comments$ = this.photoService.getComments(this.photoId);
+      alert('Comentário adicionado com sucesso!');
+    });
+  }
 }
