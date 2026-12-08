@@ -3,9 +3,10 @@ import { PhotoComponent } from '../../photo.component';
 import { Photo } from '../../photo';
 import { CardComponent } from '../../../shared/components/card/card';
 import { DarkOnHover } from '../../../shared/directives/darken-on-hover/darken-on-hover';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [PhotoComponent, CardComponent, DarkOnHover],
+  imports: [PhotoComponent, CardComponent, DarkOnHover, RouterLink],
   selector: 'ap-photos',
   styleUrl: './photos.css',
   templateUrl: './photos.html',
