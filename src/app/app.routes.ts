@@ -23,5 +23,6 @@ export const routes: Routes = [
   { path: 'user/:userName', component: PhotoList, resolve: { photos: PhotoListResolver } },
   { path: 'p/add', component: PhotoForm, canActivate: [AuthGuard] },
   { path: 'p/:photoId', component: PhotoDetails },
-  { path: '**', component: NotFound },
+  { path: 'not-found', component: NotFound },
+  { path: '**', redirectTo: 'not-found' },
 ];

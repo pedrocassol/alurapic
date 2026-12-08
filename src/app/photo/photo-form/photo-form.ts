@@ -5,6 +5,8 @@ import { PhotoService } from '../photo.service';
 import { Router } from '@angular/router';
 import { PhotoComponent } from '../photo.component';
 import { ImmediateClick } from '../../shared/directives/immediate-click/immediate.click';
+import { AlertService } from '../../shared/components/alert/alert.service';
+import { UserService } from '../../core/user/user.service';
 
 @Component({
   imports: [ReactiveFormsModule, VMessage, PhotoComponent, ImmediateClick],
@@ -21,6 +23,8 @@ export class PhotoForm implements OnInit {
     private formBuilder: FormBuilder,
     private photoService: PhotoService,
     private router: Router,
+    private alertService: AlertService,
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
@@ -36,7 +40,10 @@ export class PhotoForm implements OnInit {
     const allowComments = this.photoForm.get('allowComments')?.value;
     this.photoService
       .upload(description, allowComments, this.file)
-      .subscribe(() => this.router.navigate(['']));
+      .subscribe(() => {
+        this.alertService.success('Upload complete', true);
+        this.router.navigate(['/user', this.userService.getUserName()]);
+      });
   }
 
   handleFile(file: File) {

@@ -8,6 +8,7 @@ import { AsyncPipe } from '@angular/common';
 import { PhotoComments } from './photo-comments/photo-comments';
 import { PhotoOwnerOnlyDirective } from './photo-owner-only/photo-owner-only.directive';
 import { AlertService } from '../../shared/components/alert/alert.service';
+import { UserService } from '../../core/user/user.service';
 
 @Component({
   templateUrl: './photo-details.html',
@@ -23,6 +24,7 @@ export class PhotoDetails implements OnInit {
     private photoService: PhotoService,
     private router: Router,
     private alertService: AlertService,
+    private userService: UserService
   ) {}
 
   ngOnInit(): void {
@@ -31,17 +33,23 @@ export class PhotoDetails implements OnInit {
     if (photoId) {
       this.photoId = Number(photoId);
       this.photo$ = this.photoService.findById(this.photoId);
+      this.photo$.subscribe({
+        error: (error) => {
+          console.log(error);
+          this.router.navigate(['/not-found']);
+        },
+      });
     }
   }
 
   remove(): void {
     this.photoService.removePhoto(this.photoId).subscribe({
       next: () => {
-        this.alertService.success('Photo has been removed');
-        this.router.navigate(['']);
+        this.alertService.success('Photo has been removed', true);
+        this.router.navigate(['/user', this.userService.getUserName()]);
       },
       error: () => {
-        this.alertService.warning('Failed to remove photo');
+        this.alertService.warning('Failed to remove photo', true);
       },
     });
   }
