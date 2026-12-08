@@ -4,11 +4,12 @@ import { Observable } from 'rxjs';
 import { User } from '../user/user';
 import { AsyncPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
+import { AlertComponent } from '../../shared/components/alert/alert.component';
 
 @Component({
   selector: 'ap-header',
   templateUrl: './header.html',
-  imports: [AsyncPipe, RouterLink],
+  imports: [AsyncPipe, RouterLink, AlertComponent],
 })
 export class Header {
   user$: Observable<User | null>;

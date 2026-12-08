@@ -9,7 +9,7 @@ export class AlertService {
   alertSubject: Subject<Alert> = new Subject<Alert>();
 
   success(message: string) {
-    this.alert(AlertType.SUCESS, message);
+    this.alert(AlertType.SUCCESS, message);
   }
 
   warning(message: string) {

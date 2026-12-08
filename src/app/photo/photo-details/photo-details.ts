@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { PhotoComments } from './photo-comments/photo-comments';
 import { PhotoOwnerOnlyDirective } from './photo-owner-only/photo-owner-only.directive';
+import { AlertService } from '../../shared/components/alert/alert.service';
 
 @Component({
   templateUrl: './photo-details.html',
@@ -21,6 +22,7 @@ export class PhotoDetails implements OnInit {
     private route: ActivatedRoute,
     private photoService: PhotoService,
     private router: Router,
+    private alertService: AlertService,
   ) {}
 
   ngOnInit(): void {
@@ -33,6 +35,14 @@ export class PhotoDetails implements OnInit {
   }
 
   remove(): void {
-    this.photoService.removePhoto(this.photoId).subscribe(() => this.router.navigate(['']));
+    this.photoService.removePhoto(this.photoId).subscribe({
+      next: () => {
+        this.alertService.success('Photo has been removed');
+        this.router.navigate(['']);
+      },
+      error: () => {
+        this.alertService.warning('Failed to remove photo');
+      },
+    });
   }
 }

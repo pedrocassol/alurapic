@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { AlertService } from './alert.service';
 import { Alert, AlertType } from './alert';
 
@@ -10,19 +10,27 @@ export class AlertComponent {
   @Input() timeout = 3000;
   alerts: Alert[] = [];
 
-  constructor(private alertService: AlertService) {
+  constructor(
+    private alertService: AlertService,
+    private cdr: ChangeDetectorRef,
+  ) {
     this.alertService.getAlert().subscribe((alert) => {
       if (!alert) {
         this.alerts = [];
+        this.cdr.markForCheck();
         return;
       }
+
       this.alerts.push(alert);
+      this.cdr.markForCheck();
+
       setTimeout(() => this.removeAlert(alert), this.timeout);
     });
   }
 
   removeAlert(alertToRemove: Alert) {
     this.alerts = this.alerts.filter((alert) => alert != alertToRemove);
+    this.cdr.markForCheck();
   }
 
   getAlertClass(alert: Alert) {
