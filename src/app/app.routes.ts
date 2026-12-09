@@ -16,13 +16,46 @@ export const routes: Routes = [
     component: HomeComponent,
     canActivate: [LoginGuard],
     children: [
-      { path: '', component: Signin },
-      { path: 'signup', component: Signup },
+      {
+        path: '',
+        component: Signin,
+        data: {
+          title: 'Sign In',
+        },
+      },
+      {
+        path: 'signup',
+        component: Signup,
+        data: {
+          title: 'Sign Up',
+        },
+      },
     ],
   },
-  { path: 'user/:userName', component: PhotoList, resolve: { photos: PhotoListResolver } },
-  { path: 'p/add', component: PhotoForm, canActivate: [AuthGuard] },
-  { path: 'p/:photoId', component: PhotoDetails },
-  { path: 'not-found', component: NotFound },
-  { path: '**', redirectTo: 'not-found' },
+  {
+    path: 'user/:userName',
+    component: PhotoList,
+    resolve: { photos: PhotoListResolver },
+    data: { title: 'Timeline' },
+  },
+  {
+    path: 'p/add',
+    component: PhotoForm,
+    canActivate: [AuthGuard],
+    data: { title: 'Photo upload' },
+  },
+  {
+    path: 'p/:photoId',
+    component: PhotoDetails,
+    data: { title: 'Photo detail' },
+  },
+  {
+    path: 'not-found',
+    component: NotFound,
+    data: { title: 'Not found' },
+  },
+  {
+    path: '**',
+    redirectTo: 'not-found',
+  },
 ];
