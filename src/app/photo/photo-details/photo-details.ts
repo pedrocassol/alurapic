@@ -9,10 +9,11 @@ import { PhotoComments } from './photo-comments/photo-comments';
 import { PhotoOwnerOnlyDirective } from './photo-owner-only/photo-owner-only.directive';
 import { AlertService } from '../../shared/components/alert/alert.service';
 import { UserService } from '../../core/user/user.service';
+import { ShowIfLogged } from '../../shared/directives/show-if-logged/show-if-logged';
 
 @Component({
   templateUrl: './photo-details.html',
-  imports: [PhotoComponent, AsyncPipe, PhotoComments, PhotoOwnerOnlyDirective],
+  imports: [PhotoComponent, AsyncPipe, PhotoComments, PhotoOwnerOnlyDirective, ShowIfLogged],
   styleUrls: ['./photo-details.css'],
 })
 export class PhotoDetails implements OnInit {
@@ -24,7 +25,7 @@ export class PhotoDetails implements OnInit {
     private photoService: PhotoService,
     private router: Router,
     private alertService: AlertService,
-    private userService: UserService
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
