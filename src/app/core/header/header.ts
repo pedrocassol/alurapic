@@ -6,11 +6,12 @@ import { AsyncPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { Loading } from '../../shared/components/loading/loading';
+import { Menu } from '../../shared/components/menu/menu';
 
 @Component({
   selector: 'ap-header',
   templateUrl: './header.html',
-  imports: [AsyncPipe, RouterLink, AlertComponent, Loading],
+  imports: [AsyncPipe, RouterLink, AlertComponent, Loading, Menu],
 })
 export class Header {
   user$: Observable<User | null>;
