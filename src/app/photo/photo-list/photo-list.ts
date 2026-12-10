@@ -21,7 +21,7 @@ export class PhotoList implements OnInit {
 
   constructor(
     private activatedRoute: ActivatedRoute,
-    private photoService: PhotoService,
+    private photoService: PhotoService
   ) {}
 
   ngOnInit(): void {
