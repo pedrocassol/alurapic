@@ -1,0 +1,38 @@
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.menu-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 90%;
+  max-width: 350px;
+  padding: 1em;
+  background: #f0f0f0;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-out;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.menu-overlay.active-menu {
+  pointer-events: auto;
+}
+
+.active-menu .menu-bar {
+  transform: translateX(0);
+}
+
+.active-menu .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}

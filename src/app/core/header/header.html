@@ -5,7 +5,12 @@
       ALURAPIC
     </a>
 
-    <ap-menu #menu></ap-menu>
+    <ap-menu #menu>
+      <ul>
+        <li>Menu item 1</li>
+        <li>Menu item 2</li>
+      </ul>
+    </ap-menu>
 
     @if (user$ | async; as user) {
       <div>
