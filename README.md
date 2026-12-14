@@ -1,59 +1,146 @@
 # Alurapic
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicação web de compartilhamento de fotos, desenvolvida com Angular. O projeto permite que usuários publiquem imagens, explorem galerias, interajam por meio de curtidas e comentários e gerenciem suas publicações.
 
-## Development server
+O desenvolvimento tem como foco o aprendizado de Angular, TypeScript, RxJS, integração com APIs REST e construção de interfaces interativas.
 
-To start a local development server, run:
+## Funcionalidades
 
-```bash
-ng serve
+### Autenticação e usuários
+- Cadastro de novos usuários.
+- Login e logout.
+- Autenticação utilizando JWT.
+- Gerenciamento de sessão e envio de token nas requisições HTTP.
+- Validação de formulários e verificação de disponibilidade de nome de usuário.
+
+### Galeria de fotos
+- Visualização das fotos de cada usuário.
+- Pesquisa por descrição.
+- Carregamento paginado de imagens.
+- Visualização individual de cada publicação.
+
+### Publicações e interações
+- Upload de imagens com pré-visualização.
+- Acompanhamento do progresso do upload.
+- Adição de descrição às fotos.
+- Controle de permissão para comentários.
+- Curtidas e comentários nas publicações.
+- Exclusão de fotos pelo proprietário.
+
+### Interface
+- Componentes reutilizáveis.
+- Menu lateral de navegação.
+- Alertas de sucesso e erro.
+- Indicador de carregamento.
+- Layout adaptável a diferentes tamanhos de tela.
+
+## Tecnologias utilizadas
+
+**Frontend**
+- Angular 22
+- TypeScript
+- RxJS
+- HTML5
+- CSS3
+- Bootstrap 4
+- Font Awesome
+
+**Recursos e ferramentas**
+- Angular Router
+- Reactive Forms
+- Angular HttpClient
+- HTTP Interceptors
+- Route Guards e Resolvers
+- JWT e jwt-decode
+
+## Organização do projeto
+
+O projeto utiliza uma estrutura baseada em componentes, serviços e recursos compartilhados:
+
+```text
+src/
+└── app/
+    ├── core/
+    │   ├── auth/
+    │   ├── header/
+    │   ├── footer/
+    │   ├── token/
+    │   └── user/
+    ├── errors/
+    ├── home/
+    ├── photo/
+    │   ├── photo-details/
+    │   ├── photo-form/
+    │   └── photo-list/
+    └── shared/
+        ├── components/
+        ├── directives/
+        └── validators/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Como executar o projeto
 
-## Code scaffolding
+### Pré-requisitos
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js
+- npm
+- API do Alurapic em funcionamento
 
-```bash
-ng generate component component-name
-```
+### Instalação
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Clone o repositório:
 
 ```bash
-ng build
+git clone https://github.com/pedrocassol/alurapic.git
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Acesse a pasta:
 
 ```bash
-ng test
+cd alurapic
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Instale as dependências:
 
 ```bash
-ng e2e
+npm install
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Configuração da API
 
-## Additional Resources
+O frontend depende de uma API REST externa, que não está incluída neste repositório.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Para desenvolvimento local, configure o arquivo `src/environments/environment.development.ts` com o endereço da API:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:3000',
+};
+```
+
+Certifique-se de que a API esteja em execução antes de iniciar a aplicação.
+
+### Executar
+
+```bash
+npm start
+```
+
+Acesse no navegador:
+
+```text
+http://localhost:4200
+```
+
+## Scripts disponíveis
+
+| Comando | Descrição |
+|---|---|
+| `npm start` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera a versão de produção |
+| `npm test` | Executa os testes |
+
+---
+
+Desenvolvido como projeto de estudo para aprofundar conhecimentos em desenvolvimento frontend com Angular.
