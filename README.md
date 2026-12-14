@@ -1,8 +1,8 @@
 # Alurapic
 
-Aplicação web de compartilhamento de fotos, desenvolvida com Angular. O projeto permite que usuários publiquem imagens, explorem galerias, interajam por meio de curtidas e comentários e gerenciem suas publicações.
+Aplicação web de compartilhamento de fotos desenvolvida com Angular, como parte dos estudos realizados em um curso da Alura.
 
-O desenvolvimento tem como foco o aprendizado de Angular, TypeScript, RxJS, integração com APIs REST e construção de interfaces interativas.
+O projeto tem como objetivo aprofundar conhecimentos em desenvolvimento Front-End, explorando a construção de aplicações Angular integradas a uma API REST, autenticação de usuários e gerenciamento de dados.
 
 ## Funcionalidades
 
